@@ -1,0 +1,16 @@
+{
+  "role": "Build and test the OMQ Triple Answers userscript.",
+  "name": "omq-triple-answers",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "build:debug": "node build.js --debug",
+    "dev": "node build.js --watch",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.9"
+  }
+}

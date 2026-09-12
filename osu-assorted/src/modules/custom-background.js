@@ -8,7 +8,6 @@ export const useCustomBackground = {
   settings: [
     { id: 'custom_bg', name: 'Image URL', type: 'text', default: '' },
     { id: 'custom_bg_opacity', name: 'Opacity', type: 'text', default: '0.2' },
-    // { id: 'custom_bg_translucent_page', name: 'Backdrop Opacity', type: 'text', default: '1' },
     { id: 'custom_bg_hide_header', name: 'Hide Header Background', type: 'checkbox', default: true },
   ],
 
@@ -16,7 +15,6 @@ export const useCustomBackground = {
     const bgUrl = settings.getModuleSetting(this.id, 'custom_bg', '');
     const op = settings.getModuleSetting(this.id, 'custom_bg_opacity', '0.2');
     const hideHeader = settings.getModuleSetting(this.id, 'custom_bg_hide_header', true);
-    // const translucentPage = settings.getModuleSetting(this.id, 'custom_bg_translucent_page', '1');
 
     if (!bgUrl) return;
 
@@ -27,7 +25,9 @@ export const useCustomBackground = {
           position: fixed; 
           inset: 0; 
           z-index: -1; 
-          background: url("${workingUrl}") center/cover fixed; 
+          background: url("${workingUrl}");
+          background-size: cover;
+          background-position: 0 bottom; 
           opacity: ${op}; 
         }
       `);
@@ -39,23 +39,6 @@ export const useCustomBackground = {
           }
         `);
       }
-
-      // if (translucentPage) {
-      //   GM_addStyle(`
-      //     :root {
-      //       --page-bg-opacity: 0.8;
-      //     }
-      //     .beatmapsets, .osu-page--generic, .osu-page--generic-compact, .osu-page--forum, .osu-page--wiki, .user-home {
-        //     background-color: hsla(var(--hsl-b5), var(--page-bg-opacity)) !important;
-        //   }
-        //   .beatmapsets__toolbar, .user-list {
-        //     background-color: hsla(var(--hsl-b4), var(--page-bg-opacity)) !important;
-        //   }
-        //   .page-mode {
-        //     background-color: hsla(var(--page-bg-opacity)) !important;
-        //   }
-        // `);
-      // }
     };
 
     const bg = new Image();

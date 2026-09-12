@@ -908,7 +908,6 @@
     settings: [
       { id: "custom_bg", name: "Image URL", type: "text", default: "" },
       { id: "custom_bg_opacity", name: "Opacity", type: "text", default: "0.2" },
-      // { id: 'custom_bg_translucent_page', name: 'Backdrop Opacity', type: 'text', default: '1' },
       { id: "custom_bg_hide_header", name: "Hide Header Background", type: "checkbox", default: true }
     ],
     init() {
@@ -923,7 +922,9 @@
           position: fixed; 
           inset: 0; 
           z-index: -1; 
-          background: url("${workingUrl}") center/cover fixed; 
+          background: url("${workingUrl}");
+          background-size: cover;
+          background-position: 0 bottom; 
           opacity: ${op}; 
         }
       `);
